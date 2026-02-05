@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Management Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/welcome.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/complaints.css">
+    <link rel="stylesheet" href="css/notices.css">
+    <link rel="stylesheet" href="css/events.css">
+    <link rel="stylesheet" href="css/permissions.css">
+    <link rel="stylesheet" href="css/maintenance.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" alt="SocietyHub Logo" class="logo-img">
+                <h2>SocietyHub</h2>
+                <p>ADMIN PANEL</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="#complaints" class="nav-link" data-page="complaints">Complaints</a></li>
+                    <li><a href="#notices" class="nav-link" data-page="notices">Notices</a></li>
+                    <li><a href="#events" class="nav-link" data-page="events">Events</a></li>
+                    <li><a href="#maintenance" class="nav-link" data-page="maintenance">Maintenance</a></li>
+                    <li><a href="#permissions" class="nav-link" data-page="permissions">Permissions</a></li>
+                    <li><a href="#residents" class="nav-link" data-page="residents">Residents</a></li>
+                    <li><a href="#payments" class="nav-link" data-page="payments">Payments</a></li>
+                    <li><a href="#reports" class="nav-link" data-page="reports">Reports</a></li>
+                    <li><a href="#settings" class="nav-link" data-page="settings">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <input type="text" class="search-box" placeholder="Search residents, complaints, notices...">
+                <div class="header-right">
+                    <button class="export-btn">Export</button>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="Avatar">
+                        <span>Anshu</span>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Welcome Page -->
+            <div id="welcome" class="page active">
+                <div class="welcome-overlay">
+                    <button class="btn-get-started" onclick="showLoginPage()">Get Started</button>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="login" class="page">
+                <div class="login-background">
+                    <div class="login-container">
+                        <div class="login-box">
+                            <!-- Login Form -->
+                            <div id="login-form" class="auth-form active">
+                                <h2>Admin Login</h2>
+                                <form onsubmit="handleLogin(event)">
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" placeholder="admin@societyhub.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <input type="password" placeholder="Enter password" required>
+                                    </div>
+                                    <button type="submit" class="btn-auth">Login</button>
+                                </form>
+                                <p class="auth-toggle">Don't have an account? <a href="#" onclick="toggleAuthForm()">Sign Up</a></p>
+                            </div>
+
+                            <!-- Signup Form -->
+                            <div id="signup-form" class="auth-form">
+                                <h2>Admin Sign Up</h2>
+                                <form onsubmit="handleSignup(event)">
+                                    <div class="form-group">
+                                        <label>Name</label>
+                                        <input type="text" placeholder="Enter your name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" placeholder="your@email.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <input type="password" placeholder="Create password" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Confirm Password</label>
+                                        <input type="password" placeholder="Confirm password" required>
+                                    </div>
+                                    <button type="submit" class="btn-auth">Sign Up</button>
+                                </form>
+                                <p class="auth-toggle">Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page">
+                <div class="page-header">
+                    <h1>Society Management Admin</h1>
+                    <p>Manage complaints, notices, permissions, events, and maintenance efficiently.</p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>428</h3>
+                        <p>Residents</p>
+                        <span>+12 this month</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>36</h3>
+                        <p>Open Complaints</p>
+                        <span>8 critical</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>₹4.2L</h3>
+                        <p>Pending Maintenance</p>
+                        <span>Due by 15 Feb</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>5</h3>
+                        <p>Upcoming Events</p>
+                        <span>Next in 3 days</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Recent Complaints</h2>
+                            <a href="#complaints">View All</a>
+                        </div>
+                        <table class="complaints-table">
+                            <thead>
+                                <tr>
+                                    <th>TICKET</th>
+                                    <th>RESIDENT</th>
+                                    <th>CATEGORY</th>
+                                    <th>STATUS</th>
+                                    <th>UPDATED</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-complaints">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Pending Permissions</h2>
+                            <a href="#permissions">Review</a>
+                        </div>
+                        <div id="pending-permissions">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Notices & Announcements</h2>
+                            <button class="btn-create">New Notice</button>
+                        </div>
+                        <div id="recent-notices">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Maintenance Queue</h2>
+                            <a href="#maintenance">Assign</a>
+                        </div>
+                        <div id="maintenance-queue">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Upcoming Events</h2>
+                        <a href="#events">Manage</a>
+                    </div>
+                    <div class="events-grid" id="upcoming-events">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complaints Page -->
+            <div id="complaints" class="page">
+                <div class="page-header">
+                    <h1>Complaints Management</h1>
+                    <button class="btn-create">+ New Complaint</button>
+                </div>
+                <div class="card">
+                    <table class="complaints-table full-table">
+                        <thead>
+                            <tr>
+                                <th>TICKET</th>
+                                <th>RESIDENT</th>
+                                <th>CATEGORY</th>
+                                <th>STATUS</th>
+                                <th>UPDATED</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaints-list">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Notices Page -->
+            <div id="notices" class="page">
+                <div class="page-header">
+                    <h1>Notices & Announcements</h1>
+                    <button class="btn-create">+ New Notice</button>
+                </div>
+                <div class="card">
+                    <div id="notices-list">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Page -->
+            <div id="events" class="page">
+                <div class="page-header">
+                    <h1>Events Management</h1>
+                    <button class="btn-create">+ New Event</button>
+                </div>
+                <div class="events-grid" id="events-list">
+                </div>
+            </div>
+
+            <!-- Maintenance Page -->
+            <div id="maintenance" class="page">
+                <div class="page-header">
+                    <h1>Maintenance Management</h1>
+                    <button class="btn-create">+ New Maintenance</button>
+                </div>
+                <div class="card">
+                    <table class="maintenance-table">
+                        <thead>
+                            <tr>
+                                <th>TITLE</th>
+                                <th>ASSIGNED TO</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="maintenance-list">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Permissions Page -->
+            <div id="permissions" class="page">
+                <div class="page-header">
+                    <h1>Permissions Management</h1>
+                </div>
+                <div class="card">
+                    <div id="permissions-list">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Residents Page -->
+            <div id="residents" class="page">
+                <div class="page-header">
+                    <h1>Residents Management</h1>
+                    <button class="btn-create">+ Add Resident</button>
+                </div>
+                <div class="card">
+                    <table class="residents-table">
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>FLAT</th>
+                                <th>PHONE</th>
+                                <th>EMAIL</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="residents-list">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payments Page -->
+            <div id="payments" class="page">
+                <div class="page-header">
+                    <h1>Payments Management</h1>
+                </div>
+                <div class="card">
+                    <p>Payment management features coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports" class="page">
+                <div class="page-header">
+                    <h1>Reports</h1>
+                </div>
+                <div class="card">
+                    <p>Reports and analytics coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="page">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                </div>
+                <div class="card">
+                    <p>Settings page coming soon...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/notices.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/maintenance.js"></script>
+    <script src="js/permissions.js"></script>
+    <script src="js/residents.js"></script>
+</body>
+</html>

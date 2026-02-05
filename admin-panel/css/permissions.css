@@ -1,0 +1,90 @@
+/* PERMISSIONS PAGE STYLES */
+
+.permissions-list {
+    display: grid;
+    gap: 15px;
+}
+
+.permission-card {
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fafafa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.permission-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.permission-info p {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.permission-status {
+    padding: 6px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.permission-status.awaiting {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.permission-status.verification {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.permission-status.approved {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.permission-status.rejected {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.permission-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.permission-approve,
+.permission-reject {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.permission-approve {
+    background-color: #27ae60;
+    color: white;
+}
+
+.permission-approve:hover {
+    background-color: #229954;
+}
+
+.permission-reject {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.permission-reject:hover {
+    background-color: #c0392b;
+}

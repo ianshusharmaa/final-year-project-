@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - SocietyHub</title>
+    <link rel="stylesheet" href="css/welcome.css">
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="welcome-content">
+            <img src="welcomepage.jpg" alt="SocietyHub Welcome" class="welcome-image">
+            <h1>SocietyHub</h1>
+            <p>Connecting Communities</p>
+            <p class="welcome-description">Manage your apartment, view notices, and stay connected with your community.</p>
+            <button class="btn-welcome" onclick="goToDashboard()">Enter Portal</button>
+        </div>
+    </div>
+
+    <script>
+        function goToDashboard() {
+            showPage('dashboard');
+            document.querySelector('[data-page="dashboard"]').classList.add('active');
+            document.querySelector('[data-page="welcome"]').classList.remove('active');
+        }
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            const page = document.getElementById(pageId);
+            if (page) {
+                page.classList.add('active');
+            }
+        }
+
+        // Auto-load main page script after DOM is ready
+        window.addEventListener('load', () => {
+            const script = document.createElement('script');
+            script.src = 'js/main.js';
+            document.body.appendChild(script);
+        });
+    </script>
+</body>
+</html>

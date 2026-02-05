@@ -1,0 +1,9 @@
+SocietyHub - Property Management Application
+Logo File Location: admin-panel/logo.svg and resident-panel/logo.svg
+
+The logo represents:
+- Blue circular background: Community/unity
+- Buildings: Society/residential complex
+- Green curve: Growth and sustainability
+- Orange triangle: Community members/people
+- Sun: Hope and new beginnings

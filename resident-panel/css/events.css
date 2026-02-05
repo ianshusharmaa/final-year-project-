@@ -1,0 +1,72 @@
+/* EVENTS PAGE STYLES */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.event-card {
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    padding: 25px;
+    background-color: var(--white);
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.event-card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.event-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.event-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.event-details {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+}
+
+.event-details p {
+    margin-bottom: 5px;
+}
+
+.event-status {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.event-status.open {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.event-status.confirmed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.event-status.planning {
+    background-color: #fff3cd;
+    color: #856404;
+}

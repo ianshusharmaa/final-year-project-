@@ -1,0 +1,146 @@
+/* DASHBOARD PAGE SPECIFIC STYLES */
+
+.complaint-item {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.complaint-item:last-child {
+    border-bottom: none;
+}
+
+.complaint-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.complaint-info p {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.permission-item {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.permission-item:last-child {
+    border-bottom: none;
+}
+
+.permission-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.permission-info p {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.announcement-item {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.announcement-item:last-child {
+    border-bottom: none;
+}
+
+.announcement-item h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.announcement-item p {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.announcement-type {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.announcement-type.society {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+
+.announcement-type.maintenance {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+.announcement-type.event {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.event-card {
+    border: 1px solid #bdc3c7;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.event-date {
+    font-size: 12px;
+    color: #7f8c8d;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.event-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.event-card p {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 10px;
+}
+
+.event-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.event-status.open {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.event-status.confirmed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.event-status.planning {
+    background-color: #fff3cd;
+    color: #856404;
+}

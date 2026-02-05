@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Society Resident Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/welcome.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/complaints.css">
+    <link rel="stylesheet" href="css/permissions.css">
+    <link rel="stylesheet" href="css/announcements.css">
+    <link rel="stylesheet" href="css/events.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" alt="SocietyHub Logo" class="logo-img">
+                <h2>SocietyHub</h2>
+                <p>RESIDENT PORTAL</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active" data-page="dashboard">My Dashboard</a></li>
+                    <li><a href="#raise-complaint" class="nav-link" data-page="raise-complaint">Raise Complaint</a></li>
+                    <li><a href="#my-complaints" class="nav-link" data-page="my-complaints">My Complaints</a></li>
+                    <li><a href="#announcements" class="nav-link" data-page="announcements">Announcements</a></li>
+                    <li><a href="#events" class="nav-link" data-page="events">Events</a></li>
+                    <li><a href="#permissions" class="nav-link" data-page="permissions">Request Permission</a></li>
+                    <li><a href="#my-permissions" class="nav-link" data-page="my-permissions">My Permissions</a></li>
+                    <li><a href="#payments" class="nav-link" data-page="payments">Payments</a></li>
+                    <li><a href="#my-profile" class="nav-link" data-page="my-profile">My Profile</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <input type="text" class="search-box" placeholder="Search residents, complaints, notices...">
+                <div class="header-right">
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="Avatar">
+                        <span>Anshu</span>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Welcome Page -->
+            <div id="welcome" class="page active">
+                <div class="welcome-overlay">
+                    <button class="btn-get-started" onclick="showLoginPage()">Get Started</button>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="login" class="page">
+                <div class="login-background">
+                    <div class="login-container">
+                        <div class="login-box">
+                            <!-- Login Form -->
+                            <div id="login-form" class="auth-form active">
+                                <h2>Resident Login</h2>
+                                <form onsubmit="handleLogin(event)">
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" placeholder="resident@societyhub.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <input type="password" placeholder="Enter password" required>
+                                    </div>
+                                    <button type="submit" class="btn-auth">Login</button>
+                                </form>
+                                <p class="auth-toggle">Don't have an account? <a href="#" onclick="toggleAuthForm()">Sign Up</a></p>
+                            </div>
+
+                            <!-- Signup Form -->
+                            <div id="signup-form" class="auth-form">
+                                <h2>Resident Sign Up</h2>
+                                <form onsubmit="handleSignup(event)">
+                                    <div class="form-group">
+                                        <label>Name</label>
+                                        <input type="text" placeholder="Enter your name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" placeholder="your@email.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <input type="password" placeholder="Create password" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Confirm Password</label>
+                                        <input type="password" placeholder="Confirm password" required>
+                                    </div>
+                                    <button type="submit" class="btn-auth">Sign Up</button>
+                                </form>
+                                <p class="auth-toggle">Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page">
+                <div class="page-header">
+                    <h1>My Dashboard</h1>
+                    <p>Welcome to your apartment's management portal. View complaints, permissions, and important notices.</p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3 id="open-complaints-count">3</h3>
+                        <p>Open Complaints</p>
+                        <span>1 needs review</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pending-payment">₹2500</h3>
+                        <p>Pending Payment</p>
+                        <span>Due by 20 Feb</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="new-notices">5</h3>
+                        <p>New Notices</p>
+                        <span>3 unread</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="upcoming-events">2</h3>
+                        <p>Upcoming Events</p>
+                        <span>This month</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>My Recent Complaints</h2>
+                            <a href="#my-complaints">View All</a>
+                        </div>
+                        <div id="recent-complaints">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>My Permissions</h2>
+                            <a href="#my-permissions">View All</a>
+                        </div>
+                        <div id="my-permissions-widget">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Latest Announcements</h2>
+                            <a href="#announcements">View All</a>
+                        </div>
+                        <div id="latest-announcements">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Upcoming Events</h2>
+                            <a href="#events">Manage</a>
+                        </div>
+                        <div id="upcoming-events-widget">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Raise Complaint Page -->
+            <div id="raise-complaint" class="page">
+                <div class="page-header">
+                    <h1>Raise a Complaint</h1>
+                    <p>Submit a complaint to the management. Fill in the details below.</p>
+                </div>
+                <div class="card">
+                    <form id="complaint-form" class="form">
+                        <div class="form-group">
+                            <label>Complaint Category *</label>
+                            <select id="complaint-category" required>
+                                <option value="">Select Category</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Lift">Lift</option>
+                                <option value="Security">Security</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Cleanliness">Cleanliness</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Complaint Title *</label>
+                            <input type="text" id="complaint-title" placeholder="Brief title of your complaint" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description *</label>
+                            <textarea id="complaint-description" placeholder="Describe your complaint in detail" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-create">Submit Complaint</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Complaints Page -->
+            <div id="my-complaints" class="page">
+                <div class="page-header">
+                    <h1>My Complaints</h1>
+                    <a href="#raise-complaint" class="btn-create">+ New Complaint</a>
+                </div>
+                <div class="card">
+                    <div id="complaints-list">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Announcements Page -->
+            <div id="announcements" class="page">
+                <div class="page-header">
+                    <h1>Announcements & Notices</h1>
+                </div>
+                <div class="card">
+                    <div id="announcements-list">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Page -->
+            <div id="events" class="page">
+                <div class="page-header">
+                    <h1>Society Events</h1>
+                </div>
+                <div class="events-grid" id="events-list">
+                </div>
+            </div>
+
+            <!-- Request Permission Page -->
+            <div id="permissions" class="page">
+                <div class="page-header">
+                    <h1>Request Permission</h1>
+                    <p>Request permission for delivery, guest, or service visits.</p>
+                </div>
+                <div class="card">
+                    <form id="permission-form" class="form">
+                        <div class="form-group">
+                            <label>Permission Type *</label>
+                            <select id="permission-type" required>
+                                <option value="">Select Type</option>
+                                <option value="Delivery">Delivery</option>
+                                <option value="Guest">Guest Visit</option>
+                                <option value="Service">Service/Repair</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Name/Description *</label>
+                            <input type="text" id="permission-name" placeholder="Name or service description" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date & Time *</label>
+                            <input type="datetime-local" id="permission-datetime" required>
+                        </div>
+                        <button type="submit" class="btn-create">Request Permission</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Permissions Page -->
+            <div id="my-permissions" class="page">
+                <div class="page-header">
+                    <h1>My Permissions</h1>
+                    <a href="#permissions" class="btn-create">+ Request New</a>
+                </div>
+                <div class="card">
+                    <div id="permissions-list">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payments Page -->
+            <div id="payments" class="page">
+                <div class="page-header">
+                    <h1>Payments</h1>
+                </div>
+                <div class="card">
+                    <p>Payment management features coming soon...</p>
+                </div>
+            </div>
+
+            <!-- My Profile Page -->
+            <div id="my-profile" class="page">
+                <div class="page-header">
+                    <h1>My Profile</h1>
+                </div>
+                <div class="card">
+                    <p>Profile management features coming soon...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/announcements.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/permissions.js"></script>
+</body>
+</html>
